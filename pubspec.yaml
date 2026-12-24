@@ -1,0 +1,50 @@
+name: sg_cms
+description: "SG CMS Mobile Companion Application"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  dio: ^5.7.0
+  flutter_secure_storage: ^9.2.2
+  get: ^4.7.2
+  get_storage: ^2.1.1
+  socket_io_client: ^3.0.2
+  web_socket_channel: ^3.0.1
+  record: ^6.1.2
+  media_kit: ^1.1.11
+  media_kit_libs_audio: ^1.0.5
+  path_provider: ^2.1.5
+  permission_handler: ^11.3.1
+  image_picker: ^1.1.2
+  file_picker: ^8.1.4
+  cached_network_image: ^3.4.1
+  url_launcher: ^6.3.1
+  package_info_plus: ^8.1.0
+  device_info_plus: ^11.1.0
+  google_fonts: ^6.2.1
+  flutter_widget_from_html: ^0.15.3
+  webview_flutter: ^4.14.1
+  local_auth: ^2.3.0
+  passkeys: ^2.3.0
+  firebase_core: ^3.12.1
+  firebase_messaging: ^15.2.4
+  share_plus: ^10.1.4
+  intl: ^0.20.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/splash_logo.png
