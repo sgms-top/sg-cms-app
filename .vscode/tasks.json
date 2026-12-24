@@ -1,0 +1,50 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Git: Commit & Push",
+            "type": "shell",
+            "command": "export PATH=\"$HOME/.local/bin:$PATH\" && git add -A && (git diff --cached --quiet || git commit -m \"${input:commitMessage}\") && git push -u origin main",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Git: Quick Push",
+            "type": "shell",
+            "command": "export PATH=\"$HOME/.local/bin:$PATH\" && git add -A && (git diff --cached --quiet || git commit -m \"Update $(date '+%Y-%m-%d %H:%M')\") && git push -u origin main",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Git: Status",
+            "type": "shell",
+            "command": "git status -sb",
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared",
+                "clear": true
+            },
+            "problemMatcher": []
+        }
+    ],
+    "inputs": [
+        {
+            "id": "commitMessage",
+            "type": "promptString",
+            "description": "Commit message",
+            "default": "Update"
+        }
+    ]
+}
