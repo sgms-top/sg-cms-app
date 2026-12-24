@@ -23,18 +23,26 @@ To clone and build the app for a new client, follow these **3 steps**:
 
 ---
 
-## Step 1: Set Client App Identity (Name, Package/Bundle ID, Icons)
+## Step 1: Rebrand App Name, Package/Bundle ID & Icons (Automated CLI)
 
-1. **Android**
-   - `android/app/build.gradle.kts` → update `namespace` and `applicationId` (e.g. `com.client.app`).
-   - `android/app/src/main/AndroidManifest.xml` → update `android:label="Client App"`.
-   - Move `MainActivity.kt` to match the new package path if changing `namespace`.
-2. **iOS**
-   - `ios/Runner.xcodeproj/project.pbxproj` → update `PRODUCT_BUNDLE_IDENTIFIER` (for `Debug`, `Release`, `Profile`) and `DEVELOPMENT_TEAM`.
-   - `ios/Runner/Info.plist` → update `CFBundleDisplayName` and `CFBundleName`.
-3. **Icons & Fallback Splash Logo**
-   - Replace `assets/icon/splash_logo.png` (and regenerate launcher icons for Android/iOS).
-   - *(Note: The live logo & colors are fetched automatically from `GET /api/v1/app/config`.)*
+Run `flutter pub get` once, then use the pre-installed White-Label dev tools:
+
+1. **Change Package Name / Bundle ID** (Android & iOS):
+   ```bash
+   dart run change_app_package_name:main com.client.app
+   ```
+2. **Change App Display Name** (Android, iOS, Web, macOS, Windows):
+   ```bash
+   dart run rename_app:main all="Client App"
+   ```
+3. **Replace & Generate App Icons + Splash Logo**:
+   - Replace `assets/icon/app_icon.png` (1024×1024 PNG) and `assets/icon/splash_logo.png` (transparent PNG).
+   - Regenerate launcher icons for all platforms:
+     ```bash
+     dart run flutter_launcher_icons
+     ```
+   - *(Note: The live logo & light/dark colors are fetched automatically from `GET /api/v1/app/config`.)*
+4. **Update iOS Signing Team** (in Xcode or `ios/Runner.xcodeproj/project.pbxproj` → `DEVELOPMENT_TEAM`).
 
 ---
 
